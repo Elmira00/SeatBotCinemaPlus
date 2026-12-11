@@ -11,7 +11,6 @@ TARGET_DATE = "17.12.2026"
 SESSION_ID = "141550"  #Deniz Mall, Zal 1, 20:10
 SEATS = [(5, 10), (5, 11)]  #(row, place)
 
-# Test order details
 TEST_EMAIL = "test@example.com"
 TEST_MOB_CODE = "50"     
 TEST_MOB_NUM = "1234567" 
