@@ -1,0 +1,27 @@
+name: Seat Bot
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/6 * * * *"
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Playwright & Chromium
+        run: |
+          pip install -r requirements.txt
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Run Seat Bot
+        run: python seat_bot.py
